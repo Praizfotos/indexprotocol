@@ -87,46 +87,86 @@ Wasm ≤ 1048576 bytes; requested section ≤ 262144 bytes; ≤ 10000 sections; 
 
 ## Testnet
 
-Run: 2026-10-07T06:37:37Z, latest ledger 5066292. Parser version 1; rules sep41-v0.5.2.
+Run: 2026-12-01T23:17:31Z, latest ledger 6028680. Parser version 1; rules sep41-v0.5.2.
 
-**Method.** Sample, not a census: Hubble does not cover testnet. The RPC retention window (ledgers 4944777–5065736) was split into 20 equal strata; each was scanned from its start with getLedgers until it gave its share of contracts not seen before. A contract enters the sample when its instance entry is created or updated in a scanned ledger, so active contracts are more likely to be drawn than idle ones. Each sampled contract's current instance was then read with getLedgerEntries. By-hash rates are over the distinct hashes the sampled contracts run.
+**Method.** Sample, not a census: Hubble does not cover testnet. The RPC retention window (ledgers 5907643–6028602) was split into 20 equal strata; each was scanned from its start with getLedgers until it gave its share of contracts not seen before. A contract enters the sample when its instance entry is created or updated in a scanned ledger, so active contracts are more likely to be drawn than idle ones. Each sampled contract's current instance was then read with getLedgerEntries. By-hash rates are over the distinct hashes the sampled contracts run.
 
 ### Contracts
 
 | | Count | Share |
 | --- | ---: | ---: |
 | Contracts counted | 2000 | |
-| Stellar Asset Contracts | 112 | 5.60% |
-| Wasm (direct hash) | 1842 | 92.10% |
-| Wasm by CAP-85 reference | 9 | 0.45% |
-| … distinct references they share | 9 | |
+| Stellar Asset Contracts | 102 | 5.10% |
+| Wasm (direct hash) | 1853 | 92.65% |
+| Wasm by CAP-85 reference | 37 | 1.85% |
+| … distinct references they share | 8 | |
 | … references unresolved | 0 | |
-| Instances archived | 37 | 1.85% |
+| Instances archived | 8 | 0.40% |
 | Instance rows that failed to decode | 0 | |
-| Wasm contracts whose code is archived or missing | 76 | |
-| Wasm contracts measured (by-contract denominator) | 1775 | |
+| Wasm contracts whose code is archived or missing | 14 | |
+| Wasm contracts measured (by-contract denominator) | 1876 | |
+
+### Executable references (CAP-85)
+
+Updating one reference entry upgrades every contract that names it, with no change to their own instances. References are identified by owner contract and tag only, as they appear on chain.
+
+| | Count |
+| --- | ---: |
+| Owner contracts | 4 |
+| References (owner, tag) | 8 |
+| Contracts running by reference | 37 |
+| … references resolved | 8 |
+| … references unresolved: entry missing | 0 |
+| … references unresolved: entry archived | 0 |
+
+Fan-out: how many contracts one reference update would upgrade.
+
+| Contracts per reference | References | Contracts |
+| --- | ---: | ---: |
+| 1 | 4 | 4 |
+| 2–9 | 3 | 15 |
+| 10–99 | 1 | 18 |
+| 100–999 | 0 | 0 |
+| ≥ 1000 | 0 | 0 |
+
+Largest references (up to 20). Declared SEPs are from the resolved Wasm's meta; SEP-41 is the inferred interface status. An unresolved reference claims nothing.
+
+| Owner | Tag | Contracts | Status | Declared SEPs | SEP-41 (inferred) |
+| --- | --- | ---: | --- | --- | --- |
+| `CDD3G6M2JSJLXBYLY4N6WLWVU2LB5UGPSKFO5ZV4M6BMYQY555Q6FA46` | `amm.constant` | 18 | resolved | – | `mismatch` |
+| `CDD3G6M2JSJLXBYLY4N6WLWVU2LB5UGPSKFO5ZV4M6BMYQY555Q6FA46` | `amm.concentrated` | 8 | resolved | – | `mismatch` |
+| `CDD3G6M2JSJLXBYLY4N6WLWVU2LB5UGPSKFO5ZV4M6BMYQY555Q6FA46` | `amm.gauge` | 5 | resolved | – | `mismatch` |
+| `CDD3G6M2JSJLXBYLY4N6WLWVU2LB5UGPSKFO5ZV4M6BMYQY555Q6FA46` | `amm.lp_token` | 2 | resolved | – | `match` |
+| `CAKWIVWVWFFTQYLRB5D7YO53O2QEB6SJ4DUD7GK3ATVBESFT34Q72MLY` | `sdk-e2e-v1` | 1 | resolved | – | `mismatch` |
+| `CB76UGL2X44GYVO7X5SNBAORA64CSBC4EF7OWEO3W3G22NB5RC4HHEN2` | `sdk-e2e-v1` | 1 | resolved | – | `mismatch` |
+| `CBGE7PVM3GLUWOAF772E3KR6Z2YJVJIWAC7OPFMEUVWDBZVDJCJSNWGO` | `sdk-e2e-v1` | 1 | resolved | – | `mismatch` |
+| `CDD3G6M2JSJLXBYLY4N6WLWVU2LB5UGPSKFO5ZV4M6BMYQY555Q6FA46` | `amm.stable` | 1 | resolved | – | `mismatch` |
 
 ### Wasm hashes
 
 | | Count |
 | --- | ---: |
-| Unique hashes measured for | 505 |
-| Archived or missing (not fetched) | 26 |
-| Fetched (by-hash denominator) | 479 |
-| … parsed fully / partly / not at all | 479 / 0 / 0 |
-| … run by at least one contract | 479 |
+| Unique hashes measured for | 544 |
+| Archived or missing (not fetched) | 8 |
+| Fetched (by-hash denominator) | 536 |
+| … parsed fully / partly / not at all | 536 / 0 / 0 |
+| … run by at least one contract | 536 |
 
 ### Declarations (`sep` meta)
 
 | | By unique hash | By contract |
 | --- | ---: | ---: |
-| Declares any SEP | 0 / 479 (0.00%) | 0 / 1775 (0.00%) |
+| Declares any SEP | 1 / 536 (0.19%) | 1 / 1876 (0.05%) |
 
-95% Wilson interval for the by-contract rate: 0.00% to 0.22%. The interval covers sampling error only; the sample is drawn by activity (see Method), which it does not correct for.
+95% Wilson interval for the by-contract rate: 0.01% to 0.30%. The interval covers sampling error only; the sample is drawn by activity (see Method), which it does not correct for.
 
 Factory deployments make many contracts share one hash, so the two columns can differ a lot.
 
-No SEP number is declared.
+| SEP | Hashes | Contracts |
+| ---: | ---: | ---: |
+| 40 | 1 | 1 |
+| 41 | 1 | 1 |
+| 48 | 1 | 1 |
 
 ### Anomalies in `sep` values
 
@@ -134,28 +174,28 @@ None found.
 
 ### Interface (`contractspecv0`)
 
-Hashes with a spec section: 479 / 479 (100.00%).
+Hashes with a spec section: 536 / 536 (100.00%).
 
 SEP-41 matcher (rules sep41-v0.5.2), counted over fetched hashes and measured contracts:
 
 | Status | Hashes | Contracts | Of which declare SEP-41 (hashes / contracts) |
 | --- | ---: | ---: | ---: |
-| `match` | 17 | 100 | 0 / 0 |
-| `partial` | 21 | 165 | 0 / 0 |
-| `mismatch` | 441 | 1510 | 0 / 0 |
+| `match` | 21 | 76 | 0 / 0 |
+| `partial` | 18 | 20 | 0 / 0 |
+| `mismatch` | 497 | 1780 | 1 / 1 |
 | `no_spec` | 0 | 0 | 0 / 0 |
 
 OK-count histogram (hashes with a spec, by number of the 10 required functions present with accepted types):
 
 | OK | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hashes | 405 | 24 | 6 | 0 | 6 | 2 | 0 | 0 | 15 | 4 | 17 |
+| Hashes | 450 | 25 | 15 | 1 | 6 | 2 | 0 | 0 | 12 | 4 | 21 |
 
-**Undeclared gap** (inferred): 17 hashes / 100 contracts match SEP-41's interface and declare nothing.
+**Undeclared gap** (inferred): 21 hashes / 76 contracts match SEP-41's interface and declare nothing.
 
 ### Limits
 
 Wasm ≤ 1048576 bytes; requested section ≤ 262144 bytes; ≤ 10000 sections; XDR depth ≤ 500.
 
-Sample: retention window 4944777–5065736, 20 strata, 19600 ledgers scanned, contracts per stratum [100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100], 0 instance entries undecodable.
+Sample: retention window 5907643–6028602, 20 strata, 14080 ledgers scanned, contracts per stratum [100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100], 0 instance entries undecodable.
 
